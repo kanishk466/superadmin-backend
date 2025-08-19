@@ -19,11 +19,11 @@ r.patch('/clinics/:id', C.updateClinic)
 r.patch('/clinics/:id/status', C.setClinicStatus)
 
 // Modules
-r.post('/modules', C.createModule)
+// r.post('/modules', C.createModule)
 r.get('/modules', C.listModules)
-r.get('/modules/:id', C.getModule)
-r.patch('/modules/:id', C.updateModule)
-r.delete('/modules/:id', C.deleteModule)
+// r.get('/modules/:id', C.getModule)
+// r.patch('/modules/:id', C.updateModule)
+// r.delete('/modules/:id', C.deleteModule)
 
 // Assignments
 r.post('/clinics/:id/modules', C.assignModules)

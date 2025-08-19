@@ -20,12 +20,29 @@ export const SuperAdminController = {
   },
 
   // Clinics
+  // async createClinic(req, res, next) {
+  //   try {
+  //     const result = await SuperAdminService.createClinic(req.user.sub, req.body)
+  //     res.status(201).json(result)
+  //   } catch (e) { next(e) }
+  // },
+
+
+
+
   async createClinic(req, res, next) {
     try {
-      const result = await SuperAdminService.createClinic(req.user.sub, req.body)
-      res.status(201).json(result)
-    } catch (e) { next(e) }
+      const result = await SuperAdminService.createClinic(req.body);
+      res.status(201).json({
+        message: "Clinic created successfully with default Clinic Admin",
+        clinic: result,
+      });
+    } catch (e) {
+      next(e);
+    }
   },
+
+
 
   async listClinics(req, res, next) {
     try {

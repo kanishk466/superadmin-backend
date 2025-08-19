@@ -13,7 +13,7 @@ app.use(cors())
 app.use(express.json())
 app.use(morgan('dev'))
 
-app.get('/health', (req, res) => res.json({ ok: true }))
+app.get('/health', (req, res) => res.json( `Service Is Running ` ))
 app.use('/api/superadmin', superadminRoutes)
 app.use(errorHandler)
 

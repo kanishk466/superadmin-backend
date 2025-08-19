@@ -31,21 +31,6 @@ model SuperAdminUser {
   updatedAt DateTime @updatedAt
 }
 
-model Clinic {
-  id             String           @id @default(uuid())
-  name           String
-  country        String?
-  contactEmail   String?
-  contactPhone   String?
-  status         ClinicStatus     @default(ACTIVE)
-  createdAt      DateTime         @default(now())
-  updatedAt      DateTime         @updatedAt
-  modules        ClinicModule[]
-  roles          ClinicRole[]
-  users          ClinicUser[]
-  RolePermission RolePermission[]
-}
-
 model Module {
   id          String       @id @default(uuid())
   name        String       @unique
@@ -96,22 +81,6 @@ model ClinicRole {
   @@unique([clinicId, name])
 }
 
-model ClinicUser {
-  id        String   @id @default(uuid())
-  clinicId  String
-  email     String // uniqueness will be per clinic via @@unique
-  password  String
-  name      String
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-
-  clinic Clinic      @relation(fields: [clinicId], references: [id], onDelete: Cascade)
-  roleId String?
-  role   ClinicRole? @relation(fields: [roleId], references: [id])
-
-  @@unique([clinicId, email])
-}
-
 model RolePermission {
   id       String   @id @default(uuid())
   clinicId String
@@ -134,4 +103,52 @@ model AuditLog {
   target    String?
   metadata  Json?
   createdAt DateTime @default(now())
+}
+
+model Clinic {
+  id           String       @id @default(uuid())
+  name         String
+  logoUrl      String?
+  address      String?
+  country      String?
+  contactEmail String?
+  contactPhone String?
+  status       ClinicStatus @default(ACTIVE)
+  clinicCode   String       @unique
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @updatedAt
+
+  // 🔹 Redundant reference fields (quick info about primary admin)
+  adminName  String?
+  adminEmail String?
+  adminPhone String?
+
+  modules         ClinicModule[]
+  roles           ClinicRole[]
+  users           ClinicUser[]
+  rolePermissions RolePermission[] // 🔹 added
+
+  // 🔹 Reference to default/primary Clinic Admin
+  primaryAdminId String?     @unique
+  primaryAdmin   ClinicUser? @relation("ClinicPrimaryAdmin", fields: [primaryAdminId], references: [id])
+}
+
+model ClinicUser {
+  id        String   @id @default(uuid())
+  clinicId  String
+  email     String
+  password  String
+  name      String
+  phone     String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  clinic Clinic      @relation(fields: [clinicId], references: [id], onDelete: Cascade)
+  roleId String?
+  role   ClinicRole? @relation(fields: [roleId], references: [id])
+
+  // 🔹 Back relation for primaryAdmin
+  primaryOf Clinic? @relation("ClinicPrimaryAdmin")
+
+  @@unique([clinicId, email])
 }

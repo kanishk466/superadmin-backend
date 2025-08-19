@@ -1,0 +1,219 @@
+{
+	"info": {
+		"_postman_id": "c38bf02e-b594-4950-8204-cf5bfbd58326",
+		"name": "SuperAdmin Backend API",
+		"description": "Postman collection for SuperAdmin Backend (Node.js + Prisma + PostgreSQL)",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "44806023",
+		"_collection_link": "https://nsfs00.postman.co/workspace/nsfs-Workspace~975df2ab-1f85-4802-8705-95afd8a7de48/collection/44806023-c38bf02e-b594-4950-8204-cf5bfbd58326?action=share&source=collection_link&creator=44806023"
+	},
+	"item": [
+		{
+			"name": "Auth - SuperAdmin Login",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"email\": \"admin@system.local\",\n  \"password\": \"supersecret\"\n}"
+				},
+				"url": {
+					"raw": "http://localhost:4000/api/superadmin/auth/login",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "4000",
+					"path": [
+						"api",
+						"superadmin",
+						"auth",
+						"login"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Modules - Fetch Global Metadata",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIzMTQ3YzRkYS1lYTk2LTQyZjAtOTkzMS0wMmQxYzVkZDE5M2MiLCJ0eXBlIjoiU1VQRVJBRE1JTiIsImVtYWlsIjoiYWRtaW5Ac3lzdGVtLmxvY2FsIiwiaWF0IjoxNzU1NDk1ODU2LCJleHAiOjE3NTU1MjQ2NTZ9.tBqjkd00jM8lQ572GeIcPUJb_bJ40oGMtX8rLfRTTlw",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "Authorization",
+						"value": "Bearer {{token}}"
+					}
+				],
+				"url": {
+					"raw": "http://localhost:4000/api/superadmin/modules",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "4000",
+					"path": [
+						"api",
+						"superadmin",
+						"modules"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Clinic - Create New Clinic",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIzMTQ3YzRkYS1lYTk2LTQyZjAtOTkzMS0wMmQxYzVkZDE5M2MiLCJ0eXBlIjoiU1VQRVJBRE1JTiIsImVtYWlsIjoiYWRtaW5Ac3lzdGVtLmxvY2FsIiwiaWF0IjoxNzU1NDk1ODU2LCJleHAiOjE3NTU1MjQ2NTZ9.tBqjkd00jM8lQ572GeIcPUJb_bJ40oGMtX8rLfRTTlw",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "Authorization",
+						"value": "Bearer {{token}}"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"name\": \"Apollo Hospital\",\n  \"logoUrl\": \"https://example.com/logo.png\",\n  \"address\": \"123 MG Road, Bangalore\",\n  \"country\": \"India\",\n  \"contactEmail\": \"contact@apollo.com\",\n  \"contactPhone\": \"+91-9876543210\",\n  \"adminName\": \"Dr. Rajesh Kumar\",\n  \"adminEmail\": \"rajesh@apollo.com\",\n  \"adminPhone\": \"+91-9123456789\",\n  \"adminPassword\": \"securePassword123\"\n}\n"
+				},
+				"url": {
+					"raw": "http://localhost:4000/api/superadmin/clinics",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "4000",
+					"path": [
+						"api",
+						"superadmin",
+						"clinics"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Clinic - Assign Modules",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIzMTQ3YzRkYS1lYTk2LTQyZjAtOTkzMS0wMmQxYzVkZDE5M2MiLCJ0eXBlIjoiU1VQRVJBRE1JTiIsImVtYWlsIjoiYWRtaW5Ac3lzdGVtLmxvY2FsIiwiaWF0IjoxNzU1NTE0ODg0LCJleHAiOjE3NTU1NDM2ODR9.4y5RG9Qjuu_JEbzf6Dybxwn2E1sMu8g9bDY9AF3g3Qs",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "Authorization",
+						"value": "Bearer {{token}}"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"moduleIds\": [\"2f9a2fad-3119-40c9-8697-14ff999ba3c4\", \"ec126067-87d2-4362-9e17-68ec269ffd2e\"]\n}"
+				},
+				"url": {
+					"raw": "http://localhost:4000/api/superadmin/clinics/44e28fc6-42a8-48ad-be3d-a9dd3e6419f3/modules",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "4000",
+					"path": [
+						"api",
+						"superadmin",
+						"clinics",
+						"44e28fc6-42a8-48ad-be3d-a9dd3e6419f3",
+						"modules"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Clinics - List All",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIzMTQ3YzRkYS1lYTk2LTQyZjAtOTkzMS0wMmQxYzVkZDE5M2MiLCJ0eXBlIjoiU1VQRVJBRE1JTiIsImVtYWlsIjoiYWRtaW5Ac3lzdGVtLmxvY2FsIiwiaWF0IjoxNzU1NDk1ODU2LCJleHAiOjE3NTU1MjQ2NTZ9.tBqjkd00jM8lQ572GeIcPUJb_bJ40oGMtX8rLfRTTlw",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "Authorization",
+						"value": "Bearer {{token}}"
+					}
+				],
+				"url": {
+					"raw": "http://localhost:4000/api/superadmin/clinics",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "4000",
+					"path": [
+						"api",
+						"superadmin",
+						"clinics"
+					]
+				}
+			},
+			"response": []
+		}
+	],
+	"variable": [
+		{
+			"key": "token",
+			"value": ""
+		}
+	]
+}
